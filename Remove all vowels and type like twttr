@@ -1,0 +1,8 @@
+s = input("Enter String : ")
+for i in s:
+    # Check if character is a vowel (case-insensitive check)
+    if i.lower() in "aeiou":
+        print("", end="")
+    else:
+        print(i, end="")
+print("\n")
