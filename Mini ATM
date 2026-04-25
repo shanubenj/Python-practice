@@ -1,0 +1,41 @@
+balance = 50000
+pin = 1234
+
+for attempts in range(3):
+  pin_entered = int(input("Enter PIN: "))
+
+  if pin_entered == pin:
+    print("Access Granted")
+
+    while True:
+
+      print("\n ATM Menu")
+      print("1 Check Balance")
+      print("2 Withdraw Money")
+      print("3 Exit")
+
+      option = input("Choose an option:")
+
+      if option == "1":
+        print(f"Your Balance is {balance}")
+      elif option == "2":
+        amount = int(input("Enter Withdrawl Amount:  "))
+        if amount<=0:
+          print("Invalid Amount")
+        elif  amount > balance:
+          print("Insufficient Funds")
+        else:
+          balance-=amount
+          print("Please collect your cash")
+          print(f"New Balance = {balance}")
+
+      elif option == "3":
+        print("Thank You for using ATM")
+        break
+
+      else:
+        print("Invalid Option")
+    break
+
+else:
+  print("Invalid PIN")
