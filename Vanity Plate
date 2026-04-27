@@ -1,0 +1,37 @@
+def main():
+  plate = input("Plate: ")
+  if is_valid(plate):
+    print("Valid")
+  else:
+    print("Invalid")
+
+def is_valid(s):
+
+    # Length check
+    if not (2 <= len(s) <= 6):
+        return False
+
+    # Alphanumeric only
+    if not s.isalnum():
+        return False
+
+    # First two must be letters
+    if not s[0].isalpha() or not s[1].isalpha():
+        return False
+
+    digit_started = False
+
+    for ch in s:
+        if ch.isdigit():
+            if not digit_started:
+                # first digit cannot be 0
+                if ch == '0':
+                    return False
+                digit_started = True
+        else:  # ch is a letter
+            if digit_started:
+                return False  # letter after digit
+
+    return True
+
+main()
